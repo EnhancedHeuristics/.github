@@ -36,14 +36,25 @@ jobs:
           import json
           import pathlib
           import re
+          import xml.etree.ElementTree as ET
 
           root = pathlib.Path(".").resolve()
           required_files = [
+              "README.md",
+              "LICENSE",
               "CODE_OF_CONDUCT.md",
               "CONTRIBUTING.md",
               "SECURITY.md",
               "profile/README.md",
               "profile/assets/mark.svg",
+              "profile/assets/hero-dark.svg",
+              "profile/assets/hero-light.svg",
+              "profile/assets/nav-hub.svg",
+              "profile/assets/nav-brand.svg",
+              "profile/assets/nav-eyeeh.svg",
+              "profile/assets/nav-deep.svg",
+              "profile/assets/nav-govdata.svg",
+              "profile/assets/nav-security.svg",
               "docs/BRANDING_GUIDE.md",
               "docs/DEVELOPMENT_GUIDE.md",
               "docs/DEPLOYMENT_GUIDE.md",
@@ -86,6 +97,8 @@ jobs:
                   assert not title_re.search(text_val), f"Protected title violation in {path}"
                   if path.suffix.lower() == ".json":
                       json.loads(text_val)
+                  if path.suffix.lower() == ".svg":
+                      ET.fromstring(text_val)
 
           uses_re = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)", re.MULTILINE)
           sha1_re = re.compile(r"@([0-9a-f]{40})$")

@@ -13,7 +13,7 @@
 | Pillar | Name | Accent | Purpose & Audience | Flagship Properties |
 | --- | --- | --- | --- | --- |
 | **Regulated IT Pillar** | **Eh** | Heuristic Cyan (`#22d3ee`) + Verification Emerald (`#34d399`) | Per-corporation "IT in a Box" automation, compliance monitoring, and vendor toolkits for regulated clinics and professional corporations (zero-PHI boundary, zero shared central cloud control plane). | `Eh` (private), `Eh-Ops` (`ops.enhancedheuristics.ca`, private), `Eh-synology`, `Eh-level`, `Eh-unifi` |
-| **Canadian Public Pillar** | **EyeEh** | Sovereign Crimson (`#b91c1c`) + Pure White (`#ffffff`) | Zero-cost (`\$0/month` on Cloudflare Free tier), bilingual EN/FR, zero-sign-in Canadian service status, digital infrastructure, open content, and government open-data platforms. | `EyeEh` (`eyeeh.ca`), `EyeEh-Android` (`ca.eyeeh.app`), `EyeEh-deep` (`deep.eyeeh.ca`), `EyeEh-GovData` (`govdata.eyeeh.ca`) |
+| **Canadian Public Pillar** | **EyeEh** | Sovereign Crimson (`#b91c1c`) + Pure White (`#ffffff`) | Zero-cost (`$0/month` on Cloudflare Free tier), bilingual EN/FR, zero-sign-in Canadian service status, digital infrastructure, open content, and government open-data platforms. | `EyeEh` (`eyeeh.ca`), `EyeEh-Android` (`ca.eyeeh.app`), `EyeEh-deep` (`deep.eyeeh.ca`), `EyeEh-GovData` (`govdata.eyeeh.ca`) |
 
 > **Why `Eh-Ops` instead of `Eh-Intel`?** The operations/telemetry Worker and repository were renamed from `Eh-Intel` to **`Eh-Ops`** to prevent any confusion with Intel Corporation processors, hardware drivers, or firmware tooling, and to align directly with `ops.enhancedheuristics.ca` and the `eh-ops` skill.
 
