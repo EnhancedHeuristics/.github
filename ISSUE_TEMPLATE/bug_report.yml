@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a defect or regression in an Enhanced Heuristics repository
+title: "[Bug]: "
+labels: ["bug"]
+assignees:
+  - adpaolucci
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > For security vulnerabilities or credential leaks, **stop** and report privately via GitHub Security Advisories or `security@enhancedheuristics.ca`.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Clear, concise description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps
+      description: Synthetic, non-production steps to reproduce (never include PHI or secrets).
+    validations:
+      required: true

@@ -1,0 +1,14 @@
+name: Feature Request
+description: Propose an enhancement or new capability
+title: "[Feature]: "
+labels: ["enhancement"]
+assignees:
+  - adpaolucci
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the use case, design constraints, and verification plan.
+    validations:
+      required: true
