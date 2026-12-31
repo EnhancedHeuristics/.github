@@ -44,6 +44,20 @@ jobs:
               "SECURITY.md",
               "profile/README.md",
               "profile/assets/mark.svg",
+              "docs/BRANDING_GUIDE.md",
+              "docs/DEVELOPMENT_GUIDE.md",
+              "docs/DEPLOYMENT_GUIDE.md",
+              "brand/mark-dark.svg",
+              "brand/mark-light.svg",
+              "brand/wordmark-dark.svg",
+              "brand/wordmark-light.svg",
+              "brand/pillar-eh.svg",
+              "brand/pillar-eyeeh.svg",
+              "brand/eh-core.svg",
+              "brand/eh-ops.svg",
+              "brand/eh-synology.svg",
+              "brand/eh-level.svg",
+              "brand/eh-unifi.svg",
               "ISSUE_TEMPLATE/config.yml",
               "ISSUE_TEMPLATE/bug_report.yml",
               "ISSUE_TEMPLATE/feature_request.yml",
@@ -57,6 +71,10 @@ jobs:
               assert p.is_file(), f"Missing required file: {rel}"
               assert p.stat().st_size > 0, f"Empty required file: {rel}"
 
+          title_re = re.compile(
+              r"(?:paolucci.{0,180}\bengineers?\b|\bengineers?\b.{0,180}paolucci)",
+              re.IGNORECASE | re.DOTALL,
+          )
           for path in root.rglob("*"):
               if ".git" in path.parts or not path.is_file():
                   continue
@@ -64,8 +82,10 @@ jobs:
                   raw = path.read_bytes()
                   assert not raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM in {path}"
                   assert b"\r\n" not in raw, f"CRLF in {path}"
+                  text_val = raw.decode("utf-8")
+                  assert not title_re.search(text_val), f"Protected title violation in {path}"
                   if path.suffix.lower() == ".json":
-                      json.loads(raw.decode("utf-8"))
+                      json.loads(text_val)
 
           uses_re = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)", re.MULTILINE)
           sha1_re = re.compile(r"@([0-9a-f]{40})$")
