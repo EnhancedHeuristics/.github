@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 28" width="128" height="28" role="img" aria-label="eyeeh.ca Live">
-  <rect x="0.75" y="0.75" width="126.5" height="26.5" rx="13.25" fill="#10212d" stroke="#b91c1c" stroke-opacity="0.85" stroke-width="1.2"/>
-  <circle cx="15" cy="14" r="4" fill="#34d399"/>
-  <text x="27" y="18" fill="#eaf6fa" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">eyeeh.ca &#183; Live</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 26" width="116" height="26" role="img" aria-label="eyeeh.ca Live">
+  <rect x="0.75" y="0.75" width="114.5" height="24.5" rx="12.25" fill="#10212d" stroke="#b91c1c" stroke-opacity="0.85" stroke-width="1.2"/>
+  <circle cx="13" cy="13" r="3.5" fill="#34d399"/>
+  <text x="23" y="17" fill="#eaf6fa" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">eyeeh.ca &#183; Live</text>
 </svg>
