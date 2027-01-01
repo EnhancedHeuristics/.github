@@ -11,14 +11,19 @@ on:
         type: string
         default: adpaolucci
 
-permissions:
-  issues: write
+permissions: {}
+
+concurrency:
+  group: auto-assign-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   assign:
     name: Auto-Assign Unassigned Issue
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      issues: write
     steps:
       - name: Assign issue if unassigned
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

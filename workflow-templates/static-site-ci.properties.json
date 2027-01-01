@@ -1,0 +1,6 @@
+{
+  "name": "Enhanced Heuristics Pure-Static Site CI",
+  "description": "SHA-pinned, zizmor-audited CI workflow for pure-static Cloudflare Pages repositories with strict-CSP and zero-Worker guards.",
+  "iconName": "octicon globe",
+  "categories": ["HTML", "Security"]
+}

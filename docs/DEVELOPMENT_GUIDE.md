@@ -1,6 +1,8 @@
 # Enhanced Heuristics — Development Best Practices Guide
 
-**Scope:** All repositories under [`EnhancedHeuristics`](https://github.com/EnhancedHeuristics) (`.github`, `EnhancedHeuristics.ca`, `Eh`, `Eh-Ops`, `Eh-synology`, `Eh-level`, `Eh-unifi`, `EyeEh`, `EyeEh-Android`, `EyeEh-deep`, `EyeEh-GovData`, and companion `.wiki` repos).
+**Scope:** All **14** repositories under [`EnhancedHeuristics`](https://github.com/EnhancedHeuristics) (`.github`, `EnhancedHeuristics.ca`, `Eh`, `Eh-Ops`, `GraceHopper`, `Eh-Crucible`, `Eh-FlowMatic`, `Eh-synology`, `Eh-level`, `Eh-unifi`, `EyeEh`, `EyeEh-Android`, `EyeEh-deep`, `EyeEh-GovData`, and companion `.wiki` repos).
+
+> **Hardening References:** See [`HARDENING_PLAYBOOK.md`](HARDENING_PLAYBOOK.md) (6-pillar security baseline) and [`LANGUAGE_STANDARDS.md`](LANGUAGE_STANDARDS.md) (per-stack static analysis, compiler hardening, and CI gates).
 
 ---
 
@@ -51,6 +53,15 @@ Aligned with the Dec 30, 2026 USG/NIST post-quantum cryptographic transition gui
 ---
 
 ## 4. Per-Stack Standards & Verification Commands
+
+### Rust (Zero-Crate `std` & Formal Verification — `GraceHopper`, `Eh-Crucible`, `Eh-FlowMatic`)
+- Enforce `#![forbid(unsafe_code)]` at crate roots (`src/main.rs`), strict `[lints.rust]` / `[lints.clippy]` in `Cargo.toml`, and hardened `[profile.release]` (`overflow-checks = true`, `lto = true`, `codegen-units = 1`, `panic = "abort"`).
+- Gate every PR on `cargo fmt --all -- --check`, `cargo clippy --offline --locked --all-targets -- -D warnings`, `cargo test --offline --locked`, and golden FCVS/conformance binary verification on both Linux and Windows.
+- Keep zero external crates where practical; if external crates are ever introduced, enforce `cargo-deny` and `cargo-vet`.
+
+### Lean 4 (Core Formal Proofs — `GraceHopper`, `Eh-Crucible`, `Eh-FlowMatic`)
+- Pin `lean-toolchain` to Core Lean 4 (`v4.16.0`, zero Mathlib bloat) with `0 sorry` and zero unverified axioms.
+- Build (`lake build`) and execute verification binaries (`lake exe hopper_verify` / `crucible_verify` / `flowmatic_verify`) plus DRT oracle parity checks in CI.
 
 ### Go (`Eh`)
 - Format with `gofmt -w .` (CI fails on any diff).
@@ -118,4 +129,5 @@ Every workflow under `.github/workflows/` MUST enforce:
 2. **Credential Isolation:** Set `persist-credentials: false` on `actions/checkout@v7` (v7 is required for SHA-256 Git clones).
 3. **Least-Privilege Permissions:** Default to `permissions: contents: read` at workflow level; elevate only on the specific job that needs `deployments: write` or `issues: write`.
 4. **Bounded Execution:** Set `timeout-minutes` and `concurrency` groups on every workflow.
-5. **Security Scanning:** Keep CodeQL active on all public repositories, and `govulncheck` + `gosec` active on private Go repositories (`Eh`) where GitHub CodeQL is skipped.
+5. **Automated Workflow SAST (`zizmor`) & Security Scanning:** Run `zizmorcore/zizmor-action` (pinned by 40-char SHA, `advanced-security: false`, `annotations: true`, `online-audits: false`) in CI on every repository, keep CodeQL active on all public repositories, and keep `govulncheck` + `gosec` active on private Go repositories (`Eh`) where GitHub CodeQL is skipped.
+6. **Immutable Releases & Repository Controls:** Enable **Immutable Releases**, squash-only merges (`allow_merge_commit=false`, `allow_rebase_merge=false`, `delete_branch_on_merge=true`), Dependabot vulnerability alerts, and (on public repos) Private Vulnerability Reporting, Secret Scanning + Push Protection, and `main` branch protection with linear history.

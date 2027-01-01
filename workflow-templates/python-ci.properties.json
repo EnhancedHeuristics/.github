@@ -1,0 +1,6 @@
+{
+  "name": "Enhanced Heuristics Python & Shell CI",
+  "description": "SHA-pinned, zizmor-audited CI workflow for stdlib/uv Python repositories with ResourceWarning and -O invariant tests.",
+  "iconName": "octicon terminal",
+  "categories": ["Python", "Security"]
+}

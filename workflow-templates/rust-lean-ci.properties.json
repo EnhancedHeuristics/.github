@@ -1,0 +1,6 @@
+{
+  "name": "Enhanced Heuristics Rust & Lean 4 CI",
+  "description": "SHA-pinned, zizmor-audited CI workflow for zero-dependency Rust crates (fmt, clippy -D warnings, offline locked tests, hardened release builds).",
+  "iconName": "octicon shield-check",
+  "categories": ["Rust", "Security"]
+}
