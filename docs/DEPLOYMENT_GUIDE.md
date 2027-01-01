@@ -21,12 +21,12 @@
 | `*.pages.dev` | Preview/Default Origins | Account Bulk Redirect (`pages_dev_redirects`) | `301` -> canonical custom domains + `X-Robots-Tag: noindex, nofollow` |
 
 **Email Routing & Anti-Spoofing (`enhancedheuristics.ca` and `enhancedheuristics.com`):**
-- `security@enhancedheuristics.ca` -> forwards to `andrew@paolucci.ca`
-- `security@enhancedheuristics.com` -> forwards to `andrew@paolucci.ca`
+- `security@enhancedheuristics.ca` -> forwards to `<operator-forwarding-inbox>`
+- `security@enhancedheuristics.com` -> forwards to `<operator-forwarding-inbox>`
 - Catch-all rule on both zones: **Drop** (no open mailbox catch-all)
 - SPF: `v=spf1 include:_spf.mx.cloudflare.net -all` (hardfail)
 - DMARC: `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;`
-- TLS-RPT: `v=TLSRPTv1; rua=mailto:andrew@paolucci.ca`
+- TLS-RPT: `v=TLSRPTv1; rua=mailto:<operator-forwarding-inbox>`
 - CAA (both zones): `issue`/`issuewild` limited to `letsencrypt.org` and `pki.goog; cansignhttpexchanges=yes`, plus `iodef` `mailto:security@enhancedheuristics.ca`
 
 ---
@@ -64,14 +64,14 @@ Never deploy a repository root directory directly (doing so risks exposing `.git
 ## 4. Workers, D1, R2 & `Eh-Ops` Deployments
 
 ### Free-Tier Cron Ceiling (Shared Account)
-While `EnhancedHeuristics` shares Cloudflare Free account `b181887c5725c0d69e19f9acd924a117`, account Cron Triggers are capped at **5 total**:
-- `titanhold-intel`: 3 crons
+While `EnhancedHeuristics` shares legacy Cloudflare Free account `<CLOUDFLARE_ACCOUNT_ID>`, account Cron Triggers are capped at **5 total**:
+- Legacy shared-account workloads (scheduled for Wave 7 account isolation): 3 crons
 - `eyeeh-poller`: 1 cron
 - `eh-ops`: **1 multiplexed cron** (`17 */6 * * *`)
 - Total: **`5/5`**. Do not add additional crons until completing Wave 7 (Section 6).
 
 ### `Eh-Ops` First-Time Production Rollout
-1. Apply sequential D1 migrations to `eh-ops-db` (`1ad91b39-0658-4903-8521-88f5630de2c4`) — keep database ID placeholders in git if CI tests expect them, or inject at deploy time.
+1. Apply sequential D1 migrations to `eh-ops-db` (`<EH_OPS_D1_DATABASE_ID>`) — keep database ID placeholders in git so CI tests remain hermetic, and inject real IDs strictly at deploy time.
 2. Create R2 bucket `eh-ops-archive` and Vectorize index `eh-ops-docs-vec` (when enabling semantic search).
 3. Configure Cloudflare Zero Trust Access application protecting `ops.enhancedheuristics.ca` (deny unauthenticated requests by default; grant scoped operator identity + service tokens only).
 4. Set required Worker secrets via `wrangler secret put` (never commit values to git or CI YAML).
@@ -98,13 +98,13 @@ While `EnhancedHeuristics` shares Cloudflare Free account `b181887c5725c0d69e19f
 
 ## 6. Wave 7 Runbook — Dedicated Cloudflare Account & Secret Segregation
 
-When ready for hard billing, IAM, and cron isolation from `TitanHold`:
-1. Create a dedicated `EnhancedHeuristics` Cloudflare account with enforced 2FA and scoped API tokens (zero access to `TitanHold` or `paolucci.ca`).
+When ready for hard billing, IAM, and cron isolation from the legacy shared Cloudflare account:
+1. Create a dedicated `EnhancedHeuristics` Cloudflare account with enforced 2FA and scoped API tokens (zero access to unrelated zones on the legacy shared account).
 2. Pre-stage R2 buckets (`eyeeh-snapshots`, `eyeeh-govdata-snapshots`, `eh-ops-archive`), D1 (`eh-ops-db`), Pages (`enhancedheuristics`, `eyeeh`, `eyeeh-deep`, `eyeeh-govdata`), Workers (`eyeeh-poller`, `eyeeh-breach-intake`, `eh-console`, `eh-ops`), and Zero Trust Access on `ops.enhancedheuristics.ca`.
 3. Restore the full multi-cron schedule in `Eh-Ops/wrangler.jsonc` once freed from the shared 5-cron ceiling.
 4. Mirror DNS, Email Routing, CAA, DMARC, TLS 1.3/HSTS settings, and redirect rules for `enhancedheuristics.ca`, `enhancedheuristics.com`, and `eyeeh.ca` in the new account, then update registrar nameservers.
 5. Rotate `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and Worker/R2 secrets across `EnhancedHeuristics.ca`, `EyeEh`, `EyeEh-deep`, `EyeEh-GovData`, `Eh`, and `Eh-Ops`.
-6. Remove `eh-ops`, `eh-console`, `eyeeh-poller`, `eyeeh-breach-intake`, `eyeeh-snapshots`, and `eyeeh-govdata-snapshots` from `TitanHold-Intel`'s posture allowlists, then retire the legacy account resources after a 7-day soak window.
+6. Remove `eh-ops`, `eh-console`, `eyeeh-poller`, `eyeeh-breach-intake`, `eyeeh-snapshots`, and `eyeeh-govdata-snapshots` from the legacy shared-account posture allowlists, then retire the legacy account resources after a 7-day soak window.
 
 ---
 

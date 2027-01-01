@@ -12,7 +12,7 @@
 
 | Pillar | Name | Accent | Purpose & Audience | Flagship Properties |
 | --- | --- | --- | --- | --- |
-| **Regulated IT Pillar** | **Eh** | Heuristic Cyan (`#22d3ee`) + Verification Emerald (`#34d399`) | Per-corporation "IT in a Box" automation, compliance monitoring, and vendor toolkits for regulated clinics and professional corporations (zero-PHI boundary, zero shared central cloud control plane). | `Eh` (private), `Eh-Ops` (`ops.enhancedheuristics.ca`, private), `Eh-synology`, `Eh-level`, `Eh-unifi` |
+| **Regulated IT Pillar** | **Eh** | Heuristic Cyan (`#22d3ee`) + Verification Emerald (`#34d399`) | Per-corporation "IT in a Box" automation, compliance monitoring, formal-verification engines, and vendor toolkits for regulated clinics and professional corporations (zero-PHI boundary, zero shared central cloud control plane). | `Eh` (private), `Eh-Ops` (`ops.enhancedheuristics.ca`, private), `GraceHopper` (private), `Eh-Crucible` (private), `Eh-FlowMatic` (private), `Eh-synology`, `Eh-level`, `Eh-unifi` |
 | **Canadian Public Pillar** | **EyeEh** | Sovereign Crimson (`#b91c1c`) + Pure White (`#ffffff`) | Zero-cost (`$0/month` on Cloudflare Free tier), bilingual EN/FR, zero-sign-in Canadian service status, digital infrastructure, open content, and government open-data platforms. | `EyeEh` (`eyeeh.ca`), `EyeEh-Android` (`ca.eyeeh.app`), `EyeEh-deep` (`deep.eyeeh.ca`), `EyeEh-GovData` (`govdata.eyeeh.ca`) |
 
 > **Why `Eh-Ops` instead of `Eh-Intel`?** The operations/telemetry Worker and repository were renamed from `Eh-Intel` to **`Eh-Ops`** to prevent any confusion with Intel Corporation processors, hardware drivers, or firmware tooling, and to align directly with `ops.enhancedheuristics.ca` and the `eh-ops` skill.
@@ -27,8 +27,8 @@
 | **GitHub Organization Handle** | PascalCase, no spaces | `EnhancedHeuristics` |
 | **Primary Hub Domain** | `.ca` canonical (`.com` `301` redirect) | `enhancedheuristics.ca` (`enhancedheuristics.com` -> `301` `.ca`) |
 | **Operations Subdomain** | `ops.<canonical>` | `ops.enhancedheuristics.ca` (`ops.enhancedheuristics.com` -> `301` `.ca`) |
-| **Eh Family Repositories** | `Eh`, `Eh-Ops`, `Eh-<vendor>` (lowercase vendor) | `Eh`, `Eh-Ops`, `Eh-synology`, `Eh-level`, `Eh-unifi` |
-| **Plugin / Python / Worker IDs** | Strictly lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`) | `eh-ops`, `eh-ops-db`, `eh-synology`, `eh-level`, `eh-unifi` |
+| **Eh Family Repositories** | `Eh`, `Eh-Ops`, `Eh-<vendor>` / formal-verification suites | `Eh`, `Eh-Ops`, `GraceHopper`, `Eh-Crucible`, `Eh-FlowMatic`, `Eh-synology`, `Eh-level`, `Eh-unifi` |
+| **Plugin / Python / Worker IDs** | Strictly lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`) | `eh-ops`, `eh-ops-db`, `eh-hopper`, `eh-crucible`, `eh-flowmatic`, `eh-synology`, `eh-level`, `eh-unifi` |
 | **EyeEh Family Repositories** | `EyeEh`, `EyeEh-<Surface>` | `EyeEh`, `EyeEh-Android`, `EyeEh-deep`, `EyeEh-GovData` |
 | **Security Contact** | Role mailbox on `.ca` (mirrored on `.com`) | `security@enhancedheuristics.ca` (`.com` forwards identically) |
 
@@ -85,6 +85,7 @@ All canonical SVGs live in [`brand/`](../brand/) (BOM-free UTF-8, LF line ending
 | `Eh-synology` Badge | `128x128` | [`brand/eh-synology.svg`](../brand/eh-synology.svg) | Synced to `Eh-synology/assets/logo.svg` |
 | `Eh-level` Badge | `128x128` | [`brand/eh-level.svg`](../brand/eh-level.svg) | Synced to `Eh-level/assets/logo.svg` |
 | `Eh-unifi` Badge | `128x128` | [`brand/eh-unifi.svg`](../brand/eh-unifi.svg) | Synced to `Eh-unifi/assets/logo.svg` |
+| Formal-Verification Suite Badges | `128x128` | `GraceHopper/assets/logo.svg`, `Eh-Crucible/assets/logo.svg`, `Eh-FlowMatic/assets/logo.svg` | Private high-assurance Rust &amp; Core Lean 4 badges on the Unified Chassis (`eh-core.svg` used on public org overview) |
 
 **Unified Chassis Rule:** Every `Eh` family badge shares the identical `16,16 96x96 rx="22"` chassis geometry, `#22d3ee` stroke (`width="5"`), `#071117` fill, and upper-right `#34d399` verification beacon dot (`cx="94" cy="34"`).
 

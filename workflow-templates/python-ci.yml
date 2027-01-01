@@ -37,6 +37,16 @@ jobs:
       - name: Byte-compile Python sources
         run: python -m compileall -q scripts tests
 
+      - name: Lint with Ruff (when installed via lockfile or runner environment)
+        shell: bash
+        run: |
+          # Pin ruff in uv.lock (uv run --offline ruff check .) or runner setup to enforce security/lint rules
+          if command -v ruff >/dev/null 2>&1; then
+            ruff check .
+          else
+            echo "ruff not preinstalled in environment; skipping optional ruff check."
+          fi
+
       - name: Run unit tests (standard & -O)
         run: |
           python -W error::ResourceWarning -m unittest discover -s tests -v

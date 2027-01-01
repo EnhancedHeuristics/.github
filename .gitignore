@@ -1,0 +1,21 @@
+# Secrets & local environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*~
