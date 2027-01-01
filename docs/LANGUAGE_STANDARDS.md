@@ -174,4 +174,4 @@
 3. **Least-Privilege Permissions:** Set top-level `permissions: contents: read`; elevate per-job only when required (`deployments: write`, `issues: write`, `security-events: write`).
 4. **Bounded Concurrency & Timeouts:** Declare `concurrency:` on every workflow and `timeout-minutes:` on every job with steps.
 5. **Automated Workflow SAST (`zizmor`):** Include a `zizmor` job using `zizmorcore/zizmor-action` pinned by 40-char SHA (`advanced-security: false`, `annotations: true`, `online-audits: false`) in every repository's CI workflow.
-6. **Dependency Updates:** Maintain `.github/dependabot.yml` covering `github-actions` (plus repo ecosystems) on a weekly schedule.
+6. **Dependency Updates & Supply-Chain Cooldown:** Maintain `.github/dependabot.yml` covering `github-actions` (plus repo ecosystems) on a weekly schedule with `cooldown: { default-days: 7 }` (enforced by `zizmor` `dependabot-cooldown`).
